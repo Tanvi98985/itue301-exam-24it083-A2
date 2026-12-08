@@ -37,7 +37,7 @@ export default function LoginPage() {
       }
 
       login(data.customer, data.token, data.role);
-      navigate('/my-parcels');
+      navigate(data.role === 'agent' ? '/agent' : '/my-parcels');
     } catch {
       setError('Unable to connect to the server. Please try again.');
     } finally {
