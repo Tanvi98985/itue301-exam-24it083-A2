@@ -90,14 +90,19 @@ export default function MyParcelsPage() {
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
   return (
-    <div>
-      <div className="page-header">
-        <h1>My Parcels</h1>
+    <div className="page-container">
+      <div className="parcels-header">
+        <div className="parcels-title-group">
+          <h1 className="page-title">My Parcels</h1>
+          {!loading && (
+            <span className="parcels-count">
+              {filteredParcels.length} {filteredParcels.length === 1 ? 'parcel' : 'parcels'}
+            </span>
+          )}
+        </div>
 
-        <div>
-          <label htmlFor="statusFilter" style={{ marginRight: '0.5rem', fontWeight: 500 }}>
-            Filter by Status:
-          </label>
+        <div className="filter-group">
+          <label htmlFor="statusFilter">Status</label>
           <select
             id="statusFilter"
             className="filter-select"
@@ -114,11 +119,38 @@ export default function MyParcelsPage() {
         </div>
       </div>
 
-      {loading && <div className="loading-box">Loading your parcels...</div>}
-      {error && <div className="error-msg">{error}</div>}
+      {loading && (
+        <div className="loading-box">
+          <div className="spinner" />
+          <span>Loading your parcels...</span>
+        </div>
+      )}
+
+      {error && <div className="error-banner">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card">No parcels found.</div>
+        <div className="surface-card empty-card">
+          <svg
+            className="empty-icon"
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+          <div className="empty-title">No parcels found</div>
+          <p className="empty-helper">
+            Try selecting a different status filter or book a new parcel.
+          </p>
+        </div>
       )}
 
       {!loading && filteredParcels.length > 0 && (

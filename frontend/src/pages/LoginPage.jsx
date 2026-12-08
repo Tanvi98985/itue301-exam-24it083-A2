@@ -46,39 +46,69 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="card auth-card">
-      <h1>SwiftParcel Login</h1>
-      {error && <div className="error-msg">{error}</div>}
-
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="customer@swiftparcel.com"
-            required
-          />
+    <div className="login-split">
+      <section className="login-brand-panel">
+        <div className="login-brand-inner">
+          <div className="login-brand-name">
+            <span className="logo-mark" aria-hidden="true" />
+            <span>SwiftParcel</span>
+          </div>
+          <h1 className="login-headline">Courier booking and tracking, simplified.</h1>
+          <ul className="login-features">
+            <li>
+              <span className="login-feature-dot" aria-hidden="true" />
+              <span>Book parcels in seconds</span>
+            </li>
+            <li>
+              <span className="login-feature-dot" aria-hidden="true" />
+              <span>Track every status update</span>
+            </li>
+            <li>
+              <span className="login-feature-dot" aria-hidden="true" />
+              <span>Fast and secure</span>
+            </li>
+          </ul>
         </div>
+      </section>
 
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
+      <section className="login-form-panel">
+        <div className="login-form-box">
+          <h2 className="login-heading">Sign in</h2>
+          <p className="login-subtext">Enter your credentials to continue</p>
+
+          {error && <div className="error-banner">{error}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="customer@swiftparcel.com"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
+              {loading ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
         </div>
-
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
+      </section>
     </div>
   );
 }

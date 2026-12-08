@@ -15,7 +15,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <NavBar />
-        <main className="container">
+        <main>
           <Routes>
             <Route path="/" element={<LoginPage />} />
             <Route
@@ -38,7 +38,14 @@ export default function App() {
               path="/agent"
               element={
                 <ProtectedRoute requiredRole="agent">
-                  <Suspense fallback={<div className="loading-box">Loading agent tools...</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="loading-box">
+                        <div className="spinner" />
+                        <span>Loading agent tools...</span>
+                      </div>
+                    }
+                  >
                     <AgentPanel />
                   </Suspense>
                 </ProtectedRoute>

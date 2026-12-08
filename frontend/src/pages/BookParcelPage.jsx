@@ -85,79 +85,93 @@ export default function BookParcelPage() {
   };
 
   return (
-    <div className="card form-card">
-      <h1>Book a Parcel</h1>
+    <div className="page-container-narrow">
+      <div style={{ marginBottom: '1.5rem' }}>
+        <h1 className="page-title">Book Parcel</h1>
+        <p className="page-subtitle">Create a new courier shipment from an operational hub.</p>
+      </div>
 
-      {error && <div className="error-msg">{error}</div>}
-      {trackingId && (
-        <div className="success-msg">
-          Parcel booked! Tracking ID: <strong>{trackingId}</strong>
-        </div>
-      )}
+      <div className="surface-card">
+        {error && <div className="error-banner">{error}</div>}
+        {trackingId && (
+          <div className="success-banner">
+            <div>Parcel booked successfully</div>
+            <span className="tracking-pill">{trackingId}</span>
+          </div>
+        )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="originHub">Origin Hub</label>
-          <select
-            id="originHub"
-            value={originHubId}
-            onChange={(e) => setOriginHubId(e.target.value)}
-            required
-          >
-            <option value="">Select an origin hub</option>
-            {hubs.map((hub) => (
-              <option key={hub._id} value={hub._id} disabled={!hub.isOperational}>
-                {hub.name} ({hub.city}){!hub.isOperational ? ' - Unavailable' : ''}
-              </option>
-            ))}
-          </select>
-        </div>
+        <form onSubmit={handleSubmit}>
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="originHub">Origin Hub</label>
+              <select
+                id="originHub"
+                value={originHubId}
+                onChange={(e) => setOriginHubId(e.target.value)}
+                required
+              >
+                <option value="">Select an origin hub</option>
+                {hubs.map((hub) => (
+                  <option key={hub._id} value={hub._id} disabled={!hub.isOperational}>
+                    {hub.name} ({hub.city}){!hub.isOperational ? ' - Unavailable' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="destinationCity">Destination City</label>
-          <input
-            id="destinationCity"
-            type="text"
-            value={destinationCity}
-            onChange={(e) => setDestinationCity(e.target.value)}
-            placeholder="e.g. Pune"
-            required
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="destinationCity">Destination City</label>
+              <input
+                id="destinationCity"
+                type="text"
+                value={destinationCity}
+                onChange={(e) => setDestinationCity(e.target.value)}
+                placeholder="e.g. Pune"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="weightKg">Weight (kg)</label>
-          <input
-            id="weightKg"
-            type="number"
-            step="0.1"
-            min="0.1"
-            max="30"
-            value={weightKg}
-            onChange={(e) => setWeightKg(e.target.value)}
-            placeholder="0.1 - 30"
-            required
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="weightKg">Weight (kg)</label>
+              <input
+                id="weightKg"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="30"
+                value={weightKg}
+                onChange={(e) => setWeightKg(e.target.value)}
+                placeholder="0.1 - 30"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="serviceType">Service Type</label>
-          <select
-            id="serviceType"
-            value={serviceType}
-            onChange={(e) => setServiceType(e.target.value)}
-          >
-            <option value="standard">Standard</option>
-            <option value="express">Express (1.5x)</option>
-          </select>
-        </div>
+            <div className="form-group">
+              <label htmlFor="serviceType">Service Type</label>
+              <select
+                id="serviceType"
+                value={serviceType}
+                onChange={(e) => setServiceType(e.target.value)}
+              >
+                <option value="standard">Standard</option>
+                <option value="express">Express</option>
+              </select>
+            </div>
+          </div>
 
-        <div className="estimate-box">Estimated charge: ₹{estimate}</div>
+          <div className="summary-panel">
+            <div>
+              <div className="summary-label">Estimated charge: ₹{estimate}</div>
+              <div className="summary-rule">₹50 + ₹20/kg, x1.5 express</div>
+            </div>
+            <div className="summary-amount">₹{estimate}</div>
+          </div>
 
-        <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? 'Booking...' : 'Book Parcel'}
-        </button>
-      </form>
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
+            {submitting ? 'Booking...' : 'Book Parcel'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

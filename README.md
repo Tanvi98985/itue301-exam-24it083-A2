@@ -59,7 +59,7 @@ This API uses resource-oriented noun URIs (such as `/api/v1/hubs` and `/api/v1/p
 | Build Mode | Main JS Bundle Size | AgentPanel Chunk |
 | --- | --- | --- |
 | Before lazy loading | 173.39 kB (gzip: 56.11 kB) | Included in main bundle |
-| After lazy loading | 174.37 kB (gzip: 56.58 kB) | 0.29 kB (`AgentPanel-DE2bztI4.js`, gzip: 0.23 kB) |
+| After lazy loading | 177.71 kB (gzip: 57.39 kB) | 0.50 kB (`AgentPanel-C-tBvzbH.js`, gzip: 0.29 kB) |
 
 ## Cache Response Times
 

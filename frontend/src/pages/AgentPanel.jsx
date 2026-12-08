@@ -1,11 +1,14 @@
 export default function AgentPanel() {
   return (
-    <div className="card">
-      <h1>Agent Panel</h1>
-      <p>
-        Placeholder for parcel status updates (in-transit, out-for-delivery, delivered) and
-        hub operations.
-      </p>
+    <div className="page-container">
+      <div style={{ marginBottom: '1.5rem' }}>
+        <h1 className="page-title">Agent Panel</h1>
+        <p className="page-subtitle">Manage hub operations and parcel status transitions.</p>
+      </div>
+
+      <div className="surface-card">
+        <div className="agent-placeholder">Parcel status updates will appear here</div>
+      </div>
     </div>
   );
 }

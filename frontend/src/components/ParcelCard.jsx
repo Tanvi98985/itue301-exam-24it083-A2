@@ -1,10 +1,10 @@
-// Status pill colour mapping
-const STATUS_COLORS = {
-  booked: '#2563eb',
-  'in-transit': '#ea580c',
-  'out-for-delivery': '#7c3aed',
-  delivered: '#16a34a',
-  cancelled: '#6b7280',
+// Soft-tinted status pill colour mapping (blue, orange, purple, green, grey)
+const STATUS_STYLES = {
+  booked: { backgroundColor: '#dbeafe', color: '#1e40af' },
+  'in-transit': { backgroundColor: '#ffedd5', color: '#c2410c' },
+  'out-for-delivery': { backgroundColor: '#f3e8ff', color: '#6b21a8' },
+  delivered: { backgroundColor: '#dcfce7', color: '#15803d' },
+  cancelled: { backgroundColor: '#f1f5f9', color: '#475569' },
 };
 
 // Purely presentational parcel card (never calls the API)
@@ -17,46 +17,53 @@ export default function ParcelCard({
   charge,
   onCancel,
 }) {
-  const badgeColor = STATUS_COLORS[status] || '#6b7280';
+  const pillStyle = STATUS_STYLES[status] || STATUS_STYLES.cancelled;
 
   return (
-    <div className="card parcel-card">
-      <div className="parcel-header">
+    <article className="parcel-card">
+      <div className="parcel-top">
         <div>
-          <span className="tracking-id">{trackingId}</span>
-          {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
+          <span className="tracking-label">TRACKING ID</span>
+          <span className="tracking-value">{trackingId}</span>
         </div>
-        <span className="status-pill" style={{ backgroundColor: badgeColor }}>
+        <span className="status-pill" style={pillStyle}>
           {status}
         </span>
       </div>
 
-      <div className="parcel-details">
-        <p>
-          <strong>Destination:</strong> {destinationCity}
-        </p>
-        <p>
-          <strong>Weight:</strong> {weightKg} kg
-        </p>
-        <p>
-          <strong>Service:</strong> {serviceType}
-        </p>
-        <p>
-          <strong>Charge:</strong> ₹{charge}
-        </p>
-      </div>
+      <dl className="parcel-dl">
+        <div>
+          <dt className="parcel-dt">Destination</dt>
+          <dd className="parcel-dd">{destinationCity}</dd>
+        </div>
+        <div>
+          <dt className="parcel-dt">Weight</dt>
+          <dd className="parcel-dd">{weightKg} kg</dd>
+        </div>
+        <div>
+          <dt className="parcel-dt">Service</dt>
+          <dd className="parcel-dd" style={{ textTransform: 'capitalize' }}>
+            <span>{serviceType}</span>
+            {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
+          </dd>
+        </div>
+        <div>
+          <dt className="parcel-dt">Charge</dt>
+          <dd className="parcel-dd parcel-charge">₹{charge}</dd>
+        </div>
+      </dl>
 
       {status === 'booked' && (
-        <div className="parcel-actions">
+        <div className="parcel-footer">
           <button
             type="button"
-            className="btn btn-danger"
+            className="btn btn-danger-outline"
             onClick={() => onCancel(trackingId)}
           >
             Cancel
           </button>
         </div>
       )}
-    </div>
+    </article>
   );
 }
