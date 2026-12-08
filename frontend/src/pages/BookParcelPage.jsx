@@ -85,13 +85,13 @@ export default function BookParcelPage() {
   };
 
   return (
-    <div className="page-container-narrow">
+    <div className="page-container">
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 className="page-title">Book Parcel</h1>
         <p className="page-subtitle">Create a new courier shipment from an operational hub.</p>
       </div>
 
-      <div className="surface-card">
+      <div className="surface-card" style={{ maxWidth: '720px' }}>
         {error && <div className="error-banner">{error}</div>}
         {trackingId && (
           <div className="success-banner">
