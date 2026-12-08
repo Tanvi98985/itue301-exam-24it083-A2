@@ -1,5 +1,7 @@
 const Hub = require('../models/Hub');
+const Customer = require('../models/Customer');
 const Parcel = require('../models/Parcel');
+const parcelEvents = require('../events/parcelEvents');
 const { calculateCharge, generateTrackingId } = require('../utils/parcelHelpers');
 
 const FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
@@ -25,7 +27,7 @@ const bookParcel = async (req, res, next) => {
     // (c) Generate unique tracking ID
     const trackingId = generateTrackingId();
 
-    // (d) Save parcel and return 201
+    // (d) Save parcel, emit background notification event, and return 201 immediately
     const parcel = await Parcel.create({
       trackingId,
       customerId: req.user.id,
@@ -34,6 +36,13 @@ const bookParcel = async (req, res, next) => {
       weightKg,
       serviceType: resolvedServiceType,
       charge,
+    });
+
+    const customer = await Customer.findById(req.user.id).select('email');
+    parcelEvents.emit('parcel-booked', {
+      trackingId: parcel.trackingId,
+      destinationCity: parcel.destinationCity,
+      customerEmail: customer ? customer.email : '',
     });
 
     res.status(201).json({
